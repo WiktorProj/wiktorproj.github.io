@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>til midnight</title>
+        <style>
+            body {
+                background-color: black;
+                display: block;
+            }
+            * {
+                color: white;
+                text-align: center;
+                font-family: monospace;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="past"><span id="time"></span> til midnight</h1>
+        <script>
+            let th = new Date()
+            th.setHours(0,0,0,0)
+            let midnight = new Date(+th+1000*60*60*24)
+            setInterval(()=>{
+                t = midnight-new Date()
+                if (t>3600000) {
+                    document.getElementById("time").innerHTML = (t/3600000).toFixed(2)+" hours"
+                } else if (t>60000) {
+                    document.getElementById("time").innerHTML = (t/60000).toFixed(2)+" minutes"
+                } else if (t>1000) {
+                    document.getElementById("time").innerHTML = (t/1000).toFixed(2)+" seconds"
+                } else if (t>0) {
+                    document.getElementById("time").innerHTML = t.toFixed(0)+" ms"
+                } else {
+                    document.getElementById("past").innerHTML = "it is past midnight"
+                }
+            })
+        </script>
+    </body>
+</html>
